@@ -1,0 +1,1118 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#241a32">
+<title>CamilaOS — Made for you</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --glass: rgba(255,255,255,.16);
+    --border: rgba(255,255,255,.23);
+    --pink: #ffc2dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+    background: #120e19;
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+}
+
+/* WALLPAPER */
+
+.phone {
+    width: 100%;
+    height: 100dvh;
+    min-height: 580px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(247,155,197,.75), transparent 45%),
+        radial-gradient(ellipse at 85% 65%, rgba(137,102,183,.8), transparent 48%),
+        radial-gradient(ellipse at 45% 90%, #633e65, transparent 55%),
+        #21172e;
+    isolation: isolate;
+    transition: background 1s;
+}
+
+.phone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(160deg,rgba(255,255,255,.09),transparent 40%,rgba(0,0,0,.15));
+}
+
+.phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%,transparent 30%,rgba(0,0,0,.25));
+}
+
+/* STATUS BAR */
+
+.status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    padding: 0 27px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.signal {
+    display: flex;
+    align-items: end;
+    gap: 2px;
+    height: 13px;
+}
+
+.signal span {
+    width: 3px;
+    border-radius: 3px;
+    background: white;
+}
+
+.signal span:nth-child(1){height:4px}
+.signal span:nth-child(2){height:7px}
+.signal span:nth-child(3){height:10px}
+.signal span:nth-child(4){height:13px}
+
+.battery {
+    width: 22px;
+    height: 11px;
+    border: 1.5px solid white;
+    border-radius: 3px;
+    padding: 2px;
+    position: relative;
+}
+
+.battery::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 1px;
+}
+
+.battery::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 3px;
+    width: 2px;
+    height: 4px;
+    background: white;
+    border-radius: 0 2px 2px 0;
+}
+
+/* DYNAMIC ISLAND */
+
+.dynamic-island {
+    position: absolute;
+    z-index: 100;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 116px;
+    height: 35px;
+    border-radius: 30px;
+    background: #080808;
+    transition: .4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.dynamic-island.expanded {
+    width: min(340px,85%);
+    height: 76px;
+    border-radius: 28px;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+.island-dot {
+    width: 8px;
+    height: 8px;
+    background: #283c5a;
+    border-radius: 50%;
+    position: absolute;
+    right: 20px;
+}
+
+.island-text {
+    display: none;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dynamic-island.expanded .island-text {
+    display: block;
+}
+
+/* LOCK SCREEN */
+
+.lock-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 105px;
+    transition: .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.lock-screen.hidden {
+    opacity: 0;
+    transform: translateY(-40px);
+    pointer-events: none;
+}
+
+.lock-date {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255,255,255,.9);
+    margin-bottom: 2px;
+}
+
+.lock-clock {
+    font-size: clamp(75px, 20vw, 105px);
+    font-weight: 400;
+    letter-spacing: -7px;
+    line-height: 1.1;
+}
+
+.lock-greeting {
+    margin-top: 17px;
+    font-family: 'Playfair Display',serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #ffe0ed;
+}
+
+/* NOTIFICATION */
+
+.notification {
+    width: calc(100% - 38px);
+    max-width: 390px;
+    margin-top: 35px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 22px;
+    background: rgba(255,255,255,.17);
+    backdrop-filter: blur(35px) saturate(150%);
+    -webkit-backdrop-filter: blur(35px) saturate(150%);
+    box-shadow: 0 15px 40px rgba(0,0,0,.12);
+    cursor: pointer;
+}
+
+.notification-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 11px;
+}
+
+.notification-app {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.notification-icon {
+    width: 23px;
+    height: 23px;
+    background: linear-gradient(135deg,#ffbddb,#b08acb);
+    color: #57344f;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+}
+
+.notification-time {
+    font-size: 10px;
+    opacity: .6;
+}
+
+.notification strong {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.notification p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255,255,255,.85);
+}
+
+.lock-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 45px;
+    align-items: center;
+}
+
+.lock-action {
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.19);
+    backdrop-filter: blur(20px);
+    font-size: 20px;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.unlock-hint {
+    position: absolute;
+    bottom: 13px;
+    font-size: 10px;
+    opacity: .8;
+}
+
+/* HOME SCREEN */
+
+.home-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    padding: 76px 21px 100px;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.04);
+    transition: .55s;
+}
+
+.home-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.home-welcome {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.home-welcome small {
+    font-size: 11px;
+    opacity: .7;
+}
+
+.home-welcome h1 {
+    font-family: 'Playfair Display',serif;
+    font-size: 28px;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+.home-welcome h1 span {
+    color: #ffd0e3;
+}
+
+/* WIDGET */
+
+.love-widget {
+    width: 100%;
+    padding: 20px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+    backdrop-filter: blur(35px) saturate(150%);
+    -webkit-backdrop-filter: blur(35px) saturate(150%);
+    box-shadow: 0 15px 35px rgba(0,0,0,.13);
+    margin-bottom: 23px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.love-widget::after {
+    content: "♡";
+    position: absolute;
+    right: 13px;
+    top: -15px;
+    font-size: 100px;
+    color: rgba(255,255,255,.07);
+}
+
+.widget-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #ffd0e3;
+    font-weight: 700;
+}
+
+.love-widget h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 12px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.love-widget p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.8);
+    max-width: 260px;
+    position: relative;
+    z-index: 1;
+}
+
+.widget-bottom {
+    margin-top: 13px;
+    font-size: 10px;
+    color: #ffd0e3;
+}
+
+/* APP GRID */
+
+.apps {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 23px 10px;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.app-icon {
+    width: 57px;
+    height: 57px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.16);
+    border: 1px solid rgba(255,255,255,.25);
+    transition: .2s;
+}
+
+.app:active .app-icon {
+    transform: scale(.88);
+}
+
+.app span {
+    font-size: 10px;
+    font-weight: 500;
+    text-shadow: 0 2px 5px rgba(0,0,0,.4);
+}
+
+.app-heart {background:linear-gradient(145deg,#ffbedc,#dc82b1);color:#773b61}
+.app-mail {background:linear-gradient(145deg,#e4d5ff,#a88edb);color:#523d83}
+.app-photo {background:linear-gradient(145deg,#ffdfb9,#f39b9c);color:#81465b}
+.app-music {background:linear-gradient(145deg,#edb9d8,#ae83c7);color:#5e3b72}
+.app-star {background:linear-gradient(145deg,#ffe5a7,#efb86f);color:#8a582d}
+.app-notes {background:linear-gradient(145deg,#e5e1ff,#a6a0d9);color:#504a84}
+.app-settings {background:linear-gradient(145deg,#d4d8e7,#8992ac);color:#454d65}
+.app-gift {background:linear-gradient(145deg,#ffc6ce,#e58da9);color:#854459}
+
+/* DOCK */
+
+.dock {
+    position: absolute;
+    z-index: 30;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 35px);
+    max-width: 390px;
+    height: 77px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border: 1px solid rgba(255,255,255,.27);
+    border-radius: 27px;
+    background: rgba(255,255,255,.19);
+    backdrop-filter: blur(35px) saturate(160%);
+    -webkit-backdrop-filter: blur(35px) saturate(160%);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.dock .app-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+}
+
+/* APP WINDOWS */
+
+.app-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    background: rgba(35,25,45,.94);
+    backdrop-filter: blur(40px);
+    transform: translateY(100%);
+    transition: .4s cubic-bezier(.2,.8,.2,1);
+    padding: 65px 23px 40px;
+    overflow-y: auto;
+}
+
+.app-screen.open {
+    transform: translateY(0);
+}
+
+.app-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.back-btn {
+    border: none;
+    background: rgba(255,255,255,.14);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.app-nav span {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.app-screen h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #ffd0e3;
+    margin-bottom: 15px;
+}
+
+.app-screen p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.82);
+    margin-bottom: 17px;
+}
+
+.app-card {
+    padding: 18px;
+    margin: 12px 0;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.app-button {
+    padding: 13px 20px;
+    background: #ffc3dc;
+    border: none;
+    border-radius: 14px;
+    color: #573448;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.photo-placeholder {
+    height: 190px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#d99bbd,#9274ac,#51416b);
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    margin: 15px 0;
+}
+
+/* HOME INDICATOR */
+
+.home-indicator {
+    position: absolute;
+    z-index: 110;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 5px;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-height:700px) {
+    .lock-screen {padding-top:75px}
+    .lock-clock {font-size:75px}
+    .notification {margin-top:20px;padding:13px}
+    .home-screen {padding-top:65px}
+    .love-widget {padding:14px;margin-bottom:16px}
+    .love-widget h2 {font-size:22px;margin:7px 0}
+    .apps {gap:15px 10px}
+    .app-icon {width:49px;height:49px}
+    .dock {bottom:18px;height:68px}
+}
+
+@media(min-width:600px) {
+    .phone {
+        max-width: 430px;
+        height: min(900px,95dvh);
+        min-height: 0;
+        margin: 2.5dvh auto;
+        border-radius: 42px;
+        border: 5px solid #343039;
+        box-shadow: 0 30px 100px rgba(0,0,0,.5);
+    }
+
+    body {
+        display: grid;
+        place-items: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone" id="phone">
+
+    <!-- STATUS -->
+
+    <div class="status-bar">
+        <span id="statusTime">9:41</span>
+        <div class="status-right">
+            <div class="signal"><span></span><span></span><span></span><span></span></div>
+            <span>Wi-Fi</span>
+            <div class="battery"></div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC ISLAND -->
+
+    <div class="dynamic-island" id="island" onclick="toggleIsland()">
+        <span class="island-text">CamilaOS · Uma mensagem para você ♡</span>
+        <div class="island-dot"></div>
+    </div>
+
+    <!-- LOCK SCREEN -->
+
+    <section class="lock-screen" id="lockScreen">
+
+        <div class="lock-date" id="lockDate">Sexta-feira, 11 de dezembro</div>
+        <div class="lock-clock" id="lockClock">18:00</div>
+
+        <div class="lock-greeting">
+            Um mundo inteiro para você, mb. ♡
+        </div>
+
+        <div class="notification" onclick="unlock()">
+            <div class="notification-top">
+                <div class="notification-app">
+                    <div class="notification-icon">♡</div>
+                    CAMILAOS
+                </div>
+                <span class="notification-time">AGORA</span>
+            </div>
+
+            <strong>Uma mensagem especial para você, gata.</strong>
+            <p>
+                Mateus deixou um cantinho inteiro preparado
+                especialmente para você. Toque para descobrir.
+            </p>
+        </div>
+
+        <div class="lock-bottom">
+            <div class="lock-action" onclick="showToast('Não esqueça de sorrir hoje, amr. ♡')">◉</div>
+            <div class="lock-action" onclick="unlock()">♥</div>
+        </div>
+
+        <div class="unlock-hint">Deslize para cima para abrir</div>
+    </section>
+
+    <!-- HOME SCREEN -->
+
+    <section class="home-screen" id="homeScreen">
+
+        <div class="home-welcome">
+            <small>SEJA BEM-VINDA AO SEU UNIVERSO</small>
+            <h1>Olá, <span>Camila.</span> ♡</h1>
+        </div>
+
+        <div class="love-widget" onclick="openApp('loveApp')">
+            <div class="widget-label">UMA DECLARAÇÃO PARA VOCÊ</div>
+            <h2>Você é uma das<br>coisas mais bonitas<br>da minha vida.</h2>
+            <p>
+                Algumas pessoas chegam e fazem tudo
+                ganhar um significado diferente.
+                Você é uma delas.
+            </p>
+            <div class="widget-bottom">Com carinho, Mateus ♡ ↗</div>
+        </div>
+
+        <div class="apps">
+
+            <div class="app" onclick="openApp('loveApp')">
+                <div class="app-icon app-heart">♥</div>
+                <span>Meu coração</span>
+            </div>
+
+            <div class="app" onclick="openApp('messagesApp')">
+                <div class="app-icon app-mail">✉</div>
+                <span>Cartinhas</span>
+            </div>
+
+            <div class="app" onclick="openApp('momentsApp')">
+                <div class="app-icon app-photo">✿</div>
+                <span>Momentos</span>
+            </div>
+
+            <div class="app" onclick="openApp('musicApp')">
+                <div class="app-icon app-music">♫</div>
+                <span>Nossa música</span>
+            </div>
+
+            <div class="app" onclick="openApp('favoritesApp')">
+                <div class="app-icon app-star">★</div>
+                <span>Favoritos</span>
+            </div>
+
+            <div class="app" onclick="openApp('notesApp')">
+                <div class="app-icon app-notes">▤</div>
+                <span>Notas</span>
+            </div>
+
+            <div class="app" onclick="openApp('settingsApp')">
+                <div class="app-icon app-settings">⚙</div>
+                <span>Ajustes</span>
+            </div>
+
+            <div class="app" onclick="openApp('giftApp')">
+                <div class="app-icon app-gift">🎁</div>
+                <span>Surpresa</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DOCK -->
+
+    <div class="dock" id="dock">
+        <div class="app" onclick="openApp('loveApp')">
+            <div class="app-icon app-heart">♥</div>
+        </div>
+        <div class="app" onclick="openApp('messagesApp')">
+            <div class="app-icon app-mail">✉</div>
+        </div>
+        <div class="app" onclick="openApp('momentsApp')">
+            <div class="app-icon app-photo">✿</div>
+        </div>
+        <div class="app" onclick="openApp('musicApp')">
+            <div class="app-icon app-music">♫</div>
+        </div>
+    </div>
+
+    <!-- LOVE APP -->
+
+    <section class="app-screen" id="loveApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>MEU CORAÇÃO</span>
+            <span>♡</span>
+        </div>
+
+        <h2>Camila, amr...</h2>
+
+        <p>
+            Eu queria encontrar uma maneira diferente
+            de demonstrar o quanto você é especial.
+            Então pensei em criar um pequeno universo
+            que fosse inteiramente seu.
+        </p>
+
+        <div class="app-card">
+            Não é sobre criar algo perfeito.
+            É sobre colocar carinho em cada detalhe,
+            pensando em alguém que merece receber
+            coisas bonitas.
+        </div>
+
+        <p>
+            Você tem um jeito único de transformar
+            momentos simples em lembranças especiais.
+        </p>
+
+        <p>
+            Espero poder estar presente em muitos
+            capítulos da sua história.
+        </p>
+
+        <h2 style="font-size:25px;margin-top:30px">Gosto muito de você. ♡</h2>
+
+        <p style="font-family:'Playfair Display';font-style:italic">
+            — Mateus
+        </p>
+    </section>
+
+    <!-- MESSAGES APP -->
+
+    <section class="app-screen" id="messagesApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>CARTINHAS</span>
+            <span>✉</span>
+        </div>
+
+        <h2>Para você, gata.</h2>
+        <p>Pequenos lembretes que merecem ser lidos.</p>
+
+        <div class="app-card">♡ Você é mais especial do que imagina.</div>
+        <div class="app-card">♡ Espero que nunca faltem motivos para você sorrir.</div>
+        <div class="app-card">♡ Seu jeitinho é uma das minhas coisas favoritas.</div>
+        <div class="app-card">♡ Mesmo nos dias comuns, você consegue ser extraordinária.</div>
+        <div class="app-card">♡ Se cuida, amr. Você merece todo carinho do mundo.</div>
+        <div class="app-card">♡ Eu escolheria conhecer você novamente.</div>
+    </section>
+
+    <!-- MOMENTS APP -->
+
+    <section class="app-screen" id="momentsApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>MOMENTOS</span>
+            <span>✿</span>
+        </div>
+
+        <h2>Nossa história.</h2>
+        <p>
+            Algumas memórias ainda estão esperando
+            para acontecer.
+        </p>
+
+        <div class="photo-placeholder">♡</div>
+
+        <div class="app-card">
+            Um espaço reservado para fotografias,
+            lembranças e momentos que merecem
+            ficar guardados.
+        </div>
+    </section>
+
+    <!-- MUSIC APP -->
+
+    <section class="app-screen" id="musicApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>NOSSA MÚSICA</span>
+            <span>♫</span>
+        </div>
+
+        <h2>Uma trilha sonora.</h2>
+        <p>
+            Toda história especial merece uma música.
+        </p>
+
+        <div class="photo-placeholder">♫</div>
+
+        <div class="app-card">
+            Uma música que faça você lembrar
+            de coisas bonitas.
+        </div>
+
+        <p>Em breve: nossa playlist especial.</p>
+    </section>
+
+    <!-- FAVORITES APP -->
+
+    <section class="app-screen" id="favoritesApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>FAVORITOS</span>
+            <span>★</span>
+        </div>
+
+        <h2>Coisas especiais.</h2>
+        <div class="app-card">♡ Seu sorriso.</div>
+        <div class="app-card">♡ Seu jeito de ser.</div>
+        <div class="app-card">♡ Nossas conversas.</div>
+        <div class="app-card">♡ Os pequenos detalhes.</div>
+        <div class="app-card">♡ Você, simplesmente você.</div>
+    </section>
+
+    <!-- NOTES APP -->
+
+    <section class="app-screen" id="notesApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>NOTAS</span>
+            <span>▤</span>
+        </div>
+
+        <h2>Uma pequena anotação.</h2>
+        <div class="app-card">
+            Lembrar sempre de demonstrar carinho,
+            valorizar os pequenos momentos e
+            nunca deixar de fazer alguém especial
+            se sentir importante.
+        </div>
+    </section>
+
+    <!-- SETTINGS APP -->
+
+    <section class="app-screen" id="settingsApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>AJUSTES</span>
+            <span>⚙</span>
+        </div>
+
+        <h2>Personalize seu mundo.</h2>
+        <p>Escolha seu papel de parede favorito.</p>
+
+        <div class="app-card" onclick="wallpaper(1)">🌸 Rose Dream</div>
+        <div class="app-card" onclick="wallpaper(2)">💜 Lavender</div>
+        <div class="app-card" onclick="wallpaper(3)">🌙 Midnight</div>
+
+        <p style="margin-top:25px">CamilaOS · Version 1.0</p>
+            <p>Desenvolvido com carinho por Mateus.</p>
+    </section>
+
+    <!-- GIFT APP -->
+
+    <section class="app-screen" id="giftApp">
+        <div class="app-nav">
+            <button class="back-btn" onclick="closeApp()">‹</button>
+            <span>UMA SURPRESA</span>
+            <span>🎁</span>
+        </div>
+
+        <h2>Tem algo para você.</h2>
+
+        <div class="photo-placeholder" id="giftIcon">🎁</div>
+
+        <p id="giftText">
+            Existe uma pequena surpresa esperando
+            por você. Mas antes, precisa abrir.
+        </p>
+
+        <button class="app-button" onclick="openGift()">
+            Abrir minha surpresa ♡
+        </button>
+    </section>
+
+    <div class="home-indicator" id="homeIndicator"></div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function updateClock() {
+    const now = new Date();
+
+    const time = now.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    $('lockClock').textContent = time;
+    $('statusTime').textContent = time;
+
+    $('lockDate').textContent = now.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+let unlocked = false;
+
+function unlock() {
+    unlocked = true;
+    $('lockScreen').classList.add('hidden');
+    $('homeScreen').classList.add('active');
+}
+
+function closeApp() {
+    document.querySelectorAll('.app-screen').forEach(app => {
+        app.classList.remove('open');
+    });
+}
+
+function openApp(id) {
+    if (!unlocked) unlock();
+
+    closeApp();
+    $(id).classList.add('open');
+}
+
+function toggleIsland() {
+    $('island').classList.toggle('expanded');
+}
+
+function wallpaper(type) {
+    const backgrounds = {
+        1: `
+            radial-gradient(ellipse at 20% 20%,#ffb3d3,transparent 45%),
+            radial-gradient(ellipse at 85% 65%,#c078a9,transparent 48%),
+            #382039
+        `,
+        2: `
+            radial-gradient(ellipse at 20% 20%,#c5b1ff,transparent 45%),
+            radial-gradient(ellipse at 85% 65%,#8065c0,transparent 48%),
+            #211a39
+        `,
+        3: `
+            radial-gradient(ellipse at 20% 20%,#796b9d,transparent 45%),
+            radial-gradient(ellipse at 85% 65%,#4a386b,transparent 48%),
+            #151322
+        `
+    };
+
+    $('phone').style.background = backgrounds[type];
+}
+
+function openGift() {
+    $('giftIcon').textContent = '♡';
+    $('giftText').textContent =
+        'A maior surpresa é que, em meio a tantas possibilidades, eu tive a sorte de conhecer você. Espero que ainda possamos viver muitas coisas bonitas juntos, Camila. Com carinho, Mateus.';
+
+    showToast('Uma surpresa feita especialmente para você, amr. ♡');
+}
+
+function showToast(message) {
+    let toast = document.createElement('div');
+
+    toast.textContent = message;
+
+    Object.assign(toast.style, {
+        position: 'absolute',
+        zIndex: 200,
+        bottom: '100px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: '85%',
+        textAlign: 'center',
+        padding: '15px',
+        borderRadius: '18px',
+        background: 'rgba(40,25,50,.85)',
+        border: '1px solid rgba(255,255,255,.2)',
+        backdropFilter: 'blur(25px)',
+        fontSize: '12px',
+        animation: 'appear .3s ease'
+    });
+
+    $('phone').appendChild(toast);
+
+    setTimeout(() => toast.remove(), 2800);
+}
+
+/* SWIPE NAVIGATION */
+
+let touchStartY = 0;
+
+$('phone').addEventListener('touchstart', e => {
+    touchStartY = e.touches[0].clientY;
+}, {passive:true});
+
+$('phone').addEventListener('touchend', e => {
+    const endY = e.changedTouches[0].clientY;
+    const difference = touchStartY - endY;
+
+    if (difference > 55 && !unlocked) {
+        unlock();
+        return;
+    }
+
+    if (difference < -65 && unlocked) {
+        const open = document.querySelector('.app-screen.open');
+
+        if (open) {
+            closeApp();
+        } else {
+            unlocked = false;
+            $('homeScreen').classList.remove('active');
+            $('lockScreen').classList.remove('hidden');
+        }
+    }
+}, {passive:true});
+
+/* HOME INDICATOR */
+
+$('homeIndicator').addEventListener('click', () => {
+    const open = document.querySelector('.app-screen.open');
+
+    if (open) {
+        closeApp();
+    } else if (!unlocked) {
+        unlock();
+    }
+});
+
+/* NOTIFICATION DYNAMIC ISLAND */
+
+setTimeout(() => {
+    $('island').classList.add('expanded');
+
+    setTimeout(() => {
+        $('island').classList.remove('expanded');
+    }, 3500);
+}, 2500);
+
+</script>
+</body>
+</html>
